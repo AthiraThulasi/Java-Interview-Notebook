@@ -145,8 +145,12 @@ System.out.println(a == b); //  true → because 5 == 5
 
  > Static methods cannot be overridden, only hidden.
 
- NOTE: Static members (static variables, methods, blocks, and nested classes) are loaded into memory **only once — when the class is loaded — and are shared across all objects.
+ NOTE: Static members are loaded into memory ONLY ONCE 
+              — when the class is loaded .
+              — and are shared across all objects.
 
+
+  (Static Members - static variables, methods, blocks, and nested classes)
 ```
 
 ## What is a constructor? Can it be inherited?
