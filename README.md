@@ -1,6 +1,6 @@
 ## Java Concepts Check !
 
-### What is method overloading in Java?
+## What is method overloading in Java?
 ```
 > Method overloading means creating MULTIPLE METHODS with the SAME NAME but DIFFERENT PARAMETERS in the SAME CLASS.
 
@@ -31,7 +31,7 @@ class Calculator {
 
 ```
 
-### If a method involves both int and double parameters, what should the return type be?
+## If a method involves both int and double parameters, what should the return type be?
 
 ```
 When a method involves both int and double parameters, any arithmetic operation between them results in a double value. 
