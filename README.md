@@ -106,11 +106,12 @@ class Dog extends Animal { // child class
 ```
 ```java
 
-String a = "Java";
-String b = new String("Java");
+String a = "Java"; // Stored in String Intern Pool
 
-a == b        // false
-a.equals(b)   // true
+String b = new String("Java"); // Object created in Heap
+
+a == b        //   false → different memory locations
+a.equals(b)   //   true  → same content
 ```
 
 ## What is a static variable and a static method? Can static methods be overridden?
