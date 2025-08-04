@@ -139,9 +139,13 @@ System.out.println(a == b); //  true → because 5 == 5
 
  > static variable → belongs to the class, shared across all objects.
 
+         > There is only ONE COPY of it, and it's shared by all instances (objects) of that class.
+
  > static method → belongs to the class, not tied to objects.
 
  > Static methods cannot be overridden, only hidden.
+
+ NOTE: Static members (static variables, methods, blocks, and nested classes) are loaded into memory **only once — when the class is loaded — and are shared across all objects.
 
 ```
 
