@@ -1,7 +1,7 @@
 # Java Concepts Check !
 
 ## What is method overloading in Java?
-```
+```markdown
 > Method overloading means creating MULTIPLE METHODS with the SAME NAME but DIFFERENT PARAMETERS in the SAME CLASS.
 
 > It helps you perform similar actions with different inputs.
