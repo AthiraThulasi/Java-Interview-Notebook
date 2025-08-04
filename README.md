@@ -1,0 +1,134 @@
+## Java Concepts Check !
+
+### What is method overloading in Java?
+```
+> Method overloading means creating MULTIPLE METHODS with the SAME NAME but DIFFERENT PARAMETERS in the SAME CLASS.
+
+> It helps you perform similar actions with different inputs.
+
+> This is also called COMPILE TIME POLYMORPHISM! 
+
+TIP : > We must write the return type in every method.
+
+      > Java ignores it while checking if two methods are overloaded.
+      
+      > Overloading depends only on METHOD NAME, NUM OF PARAMETERS, TYPE and ORDER  not on RETURN TYPE.
+```
+```java
+class Calculator {
+
+    int sum(int a, int b) { // 2 parameters - int
+        return a + b;
+    }
+
+    int sum(int a, int b, int c) { // 3 parameters - int
+        return a + b + c;
+
+    double sum(int a, double b, int c) { int & double
+        return a + b + c;
+    }
+}
+
+```
+
+### If a method involves both int and double parameters, what should the return type be?
+
+```
+When a method involves both int and double parameters, any arithmetic operation between them results in a double value. 
+
+This is because Java automatically promotes the smaller data type (int, 4 bytes) to the larger one (double, 8 bytes) to avoid data loss.
+
+So, the return type should be double.
+
+If we try to return this double result using int as the return type, Java will throw a "possible lossy conversion" error.
+
+That's because an int can only hold whole numbers and has less storage — using it would risk losing the decimal part of the result.
+
+ TIP: 
+ 
+ > In Java, when we mix different data types (like int and double) > Java automatically promotes the smaller type to the larger one — this is called implicit type casting (or widening).
+
+> But if we try to store a larger type (like double) into a smaller one (like int), we must use explicit type casting, or Java will give a lossy conversion error.   
+
+
+```
+```java
+double sum(int a, double b, int c) {
+    return a + b + c; // ✅ No problem — result is double
+}
+
+int sum(int a, double b, int c) {
+    return a + b + c; // ❌ Error: lossy conversion from double to int
+}
+
+int sum(int a, double b, int c) {
+    return (int)(a + b + c); // ✅ Works if you cast, but decimal is lost
+
+}
+
+```
+
+###  What is method overriding and when is it used?
+
+```
+> Method overriding happens when a child class (subclass) gives its own version of a method that already exists in the parent class (superclass) — using the same method name and signature.
+
+> It happens between a parent and child class using inheritance, and is used to achieve runtime polymorphism.
+
+TIP:
+
+   > Overriding = child redefines the parent method
+
+   > Inheriting = child uses the parent method as-is
+
+```
+```java
+class Animal {. // Parent class
+    void sound() {
+        System.out.println("Animal makes a sound");
+    }
+}
+
+class Dog extends Animal { // child class
+    @Override
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+```
+### What is the difference between == and .equals() in Java?
+```
+== compares object references (memory addresses)
+
+.equals() compares values (contents)
+
+```
+```java
+
+String a = "Java";
+String b = new String("Java");
+
+a == b        // false
+a.equals(b)   // true
+```
+
+### What is a static variable and a static method? Can static methods be overridden?
+
+```
+ > static variable → belongs to the class, shared across all objects.
+
+ > static method → belongs to the class, not tied to objects.
+
+ > Static methods cannot be overridden, only hidden.
+```
+
+### What is a constructor? Can it be inherited?
+```
+> A constructor is a special method with same name as class name!
+
+> Constructors initialize instance variables when an object is created.
+
+> It cannot be inherited, but the subclass can call the superclass constructor using super().
+
+```
