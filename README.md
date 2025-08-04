@@ -132,7 +132,7 @@ int a = 5; // For primitive Types > == compares actual values
 int b = 5;  // No .equals() method for primitives
 
 System.out.println(a == b); //  true → because 5 == 5
-
+```
 ## What is a static variable and a static method? Can static methods be overridden?
 
 ```markdown
@@ -142,9 +142,11 @@ System.out.println(a == b); //  true → because 5 == 5
  > static method → belongs to the class, not tied to objects.
 
  > Static methods cannot be overridden, only hidden.
+
 ```
 
 ## What is a constructor? Can it be inherited?
+
 ```markdown
 > A constructor is a special method with same name as class name!
 
