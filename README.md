@@ -97,9 +97,9 @@ class Dog extends Animal { // child class
 }
 ```
 
-```markdown
 ## What is the difference between == and .equals() in Java?
 
+```markdown
 == compares object references (memory addresses)
 
 .equals() compares values (contents)
