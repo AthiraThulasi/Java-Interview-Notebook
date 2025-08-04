@@ -105,14 +105,13 @@ class Dog extends Animal { // child class
 
 NOTES:
 
-> Primitives (int, char, double, etc.) >>  Use == to compare values directly
+== compares values for primitives( int, float,double)
 
-     > .equals()  not available for primitive types
+== compares memory addresses for objects (String, Integer etc)
 
-> Non-primitives (Objects like String, Integer, etc.) >> == compares memory references (i.e., are they the same object?)
+.equals() compares content for objects
 
-   > .equals() compares actual content or value inside the objects
-
+.equals() does not exist for primitives
 ```
 ```java
 // For Non -Primitives
