@@ -8,7 +8,7 @@
 
 > This is also called COMPILE TIME POLYMORPHISM! 
 
-TIP : > We must write the return type in every method.
+NOTES : > We must write the return type in every method.
 
       > Java ignores it while checking if two methods are overloaded.
       
@@ -44,7 +44,7 @@ If we try to return this double result using int as the return type, Java will t
 
 That's because an int can only hold whole numbers and has less storage — using it would risk losing the decimal part of the result.
 
- TIP: 
+ NOTES: 
  
  > In Java, when we mix different data types (like int and double) > Java automatically promotes the smaller type to the larger one — this is called implicit type casting (or widening).
 
@@ -75,7 +75,7 @@ int sum(int a, double b, int c) {
 
 > It happens between a parent and child class using inheritance, and is used to achieve runtime polymorphism.
 
-TIP:
+NOTES:
 
    > Overriding = child redefines the parent method
 
@@ -103,17 +103,36 @@ class Dog extends Animal { // child class
 
 .equals() compares values (contents)
 
+NOTES:
+
+> Primitives (int, char, double, etc.) >>  Use == to compare values directly
+
+     > .equals()  not available for primitive types
+
+> Non-primitives (Objects like String, Integer, etc.) >> == compares memory references (i.e., are they the same object?)
+
+   > .equals() compares actual content or value inside the objects
+
 ```
 ```java
+// For Non -Primitives
 
 String a = "Java"; // Stored in String Intern Pool
-
 String b = new String("Java"); // Object created in Heap
 
 a == b        //   false → different memory locations
 a.equals(b)   //   true  → same content
-```
 
+```
+```java
+
+// For Primitives
+
+int a = 5; // For primitive Types > == compares actual values
+int b = 5;  // No .equals() method for primitives
+
+System.out.println(a == b); //  true → because 5 == 5
+```
 ## What is a static variable and a static method? Can static methods be overridden?
 
 ```
