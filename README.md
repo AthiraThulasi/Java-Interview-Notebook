@@ -95,10 +95,11 @@ class Dog extends Animal { // child class
         System.out.println("Dog barks");
     }
 }
+```
 
 ```markdown
 ## What is the difference between == and .equals() in Java?
-```
+
 == compares object references (memory addresses)
 
 .equals() compares values (contents)
