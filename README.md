@@ -68,7 +68,7 @@ int sum(int a, double b, int c) {
 
 ```
 
-###  What is method overriding and when is it used?
+##  What is method overriding and when is it used?
 
 ```
 > Method overriding happens when a child class (subclass) gives its own version of a method that already exists in the parent class (superclass) — using the same method name and signature.
@@ -97,7 +97,7 @@ class Dog extends Animal { // child class
 }
 
 ```
-### What is the difference between == and .equals() in Java?
+## What is the difference between == and .equals() in Java?
 ```
 == compares object references (memory addresses)
 
@@ -113,7 +113,7 @@ a == b        // false
 a.equals(b)   // true
 ```
 
-### What is a static variable and a static method? Can static methods be overridden?
+## What is a static variable and a static method? Can static methods be overridden?
 
 ```
  > static variable → belongs to the class, shared across all objects.
@@ -123,7 +123,7 @@ a.equals(b)   // true
  > Static methods cannot be overridden, only hidden.
 ```
 
-### What is a constructor? Can it be inherited?
+## What is a constructor? Can it be inherited?
 ```
 > A constructor is a special method with same name as class name!
 
