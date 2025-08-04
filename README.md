@@ -2,7 +2,7 @@
 
 ## What is method overloading in Java?
 ```markdown
-> Method overloading means creating MULTIPLE METHODS with the SAME NAME but DIFFERENT PARAMETERS in the SAME CLASS.
+> Method overloading means creating MULTIPLE METHODS with SAME NAME but DIFFERENT PARAMETERS in the SAME CLASS.
 
 > It helps you perform similar actions with different inputs.
 
@@ -33,7 +33,7 @@ class Calculator {
 
 ## If a method involves both int and double parameters, what should the return type be?
 
-```
+```markdown
 When a method involves both int and double parameters, any arithmetic operation between them results in a double value. 
 
 This is because Java automatically promotes the smaller data type (int, 4 bytes) to the larger one (double, 8 bytes) to avoid data loss.
@@ -70,7 +70,7 @@ int sum(int a, double b, int c) {
 
 ##  What is method overriding and when is it used?
 
-```
+```markdown
 > Method overriding happens when a child class (subclass) gives its own version of a method that already exists in the parent class (superclass) — using the same method name and signature.
 
 > It happens between a parent and child class using inheritance, and is used to achieve runtime polymorphism.
@@ -96,7 +96,7 @@ class Dog extends Animal { // child class
     }
 }
 
-```
+```markdown
 ## What is the difference between == and .equals() in Java?
 ```
 == compares object references (memory addresses)
@@ -131,7 +131,8 @@ int a = 5; // For primitive Types > == compares actual values
 int b = 5;  // No .equals() method for primitives
 
 System.out.println(a == b); //  true → because 5 == 5
-```
+
+```markdown
 ## What is a static variable and a static method? Can static methods be overridden?
 
 ```
@@ -143,7 +144,7 @@ System.out.println(a == b); //  true → because 5 == 5
 ```
 
 ## What is a constructor? Can it be inherited?
-```
+```markdown
 > A constructor is a special method with same name as class name!
 
 > Constructors initialize instance variables when an object is created.
