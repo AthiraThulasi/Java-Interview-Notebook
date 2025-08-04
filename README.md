@@ -139,7 +139,7 @@ System.out.println(a == b); //  true → because 5 == 5
 
  > static variable → belongs to the class, shared across all objects.
 
-         > There is only ONE COPY of it, and it's shared by all instances (objects) of that class.
+    > There is only ONE COPY of it, and it's shared by all instances (objects) of that class.
 
  > static method → belongs to the class, not tied to objects.
 
