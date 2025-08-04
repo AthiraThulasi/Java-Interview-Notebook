@@ -54,15 +54,15 @@ That's because an int can only hold whole numbers and has less storage — using
 ```
 ```java
 double sum(int a, double b, int c) {
-    return a + b + c; // ✅ No problem — result is double
+    return a + b + c; //  correct - result is double
 }
 
 int sum(int a, double b, int c) {
-    return a + b + c; // ❌ Error: lossy conversion from double to int
+    return a + b + c; //  Error: lossy conversion from double to int
 }
 
 int sum(int a, double b, int c) {
-    return (int)(a + b + c); // ✅ Works if you cast, but decimal is lost
+    return (int)(a + b + c); //  Works if we cast, but decimal is lost
 
 }
 
