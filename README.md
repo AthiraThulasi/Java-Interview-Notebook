@@ -133,10 +133,10 @@ int b = 5;  // No .equals() method for primitives
 
 System.out.println(a == b); //  true → because 5 == 5
 
-```markdown
 ## What is a static variable and a static method? Can static methods be overridden?
 
-```
+```markdown
+
  > static variable → belongs to the class, shared across all objects.
 
  > static method → belongs to the class, not tied to objects.
