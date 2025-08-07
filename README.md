@@ -223,9 +223,125 @@ At compile time: Java checks if the reference type (A) has the method show() -  
 
 At runtime: Java looks at the actual object (new B()) >> Since B overrides the show() method, Java calls the child class's version.
 
-Even though obj is of type A, the show() method from class B is called — because the actual object is of type B.
-
-✔️ This is runtime polymorphism (also called dynamic method dispatch).
-
+Even though obj is of type A, the show() method from class B is called — because the actual object is of type B - This is runtime polymorphism (also called dynamic method dispatch).
 
 ```
+
+## What are the 4 pillars of OOPS in Java?
+```
+(1) Encapsulation (2) Abstraction (3) Inheritance (4) Polymorphism
+```
+##  What is Encapsulation?
+```
+Encapsulation is the process of binding variables and methods together into a single unit (i.e., a class).
+
+Encapsulation is achieved by making instance variables private.
+
+Providing public getters and setters to access and modify them.
+
+Prevents illegal access or modification of data
+```
+```java
+
+public class Student {
+    private String name; // Encapsulated variable
+
+    public void setName(String name) { // setter
+        this.name = name;
+    }
+
+    public String getName() { // getter
+        return name;
+    }
+}
+```
+## Difference Between Abstract Class and Interface
+
+```
+|| Feature                | Abstract Class                             | Interface                                            |
+| ----------------------- | ------------------------------------------ | ---------------------------------------------------- |
+|  Keyword                | `abstract`                                 | interface / implements                               |
+|  Object Creation        | Cannot create object                       |  Cannot create object                                |
+|  Constructor.           | Can have constructors                      |  Cannot have constructors                            |
+|  Methods.               | Can have `abstract` and `concrete` methods | Can have `abstract`, `default`, and `static` methods |
+| Inheritance.            | Use `extends`                              | Use `implements`                                     |
+| Abstraction Type        | Partial abstraction                        | Full abstraction                                     |
+| Inheritance Support     | Single inheritance only.                   | Multiple inheritance via interfaces.                 |
+
+```
+
+## Why abstract class achieve only partial abstraction?
+```
+Abstraction = Hiding implementation details and showing only the essential features (the “what”, not the “how”).
+
+An abstract class provides partial abstraction because it can contain both abstract (unimplemented) and concrete (implemented) methods.
+
+What is Partial Abstraction?
+
+It can have - (1) abstract methods (no body) and (2) concrete methods (with body).
+
+That means - some behavior is already defined, and some must be provided by child classes.
+
+So it's partially abstract — not everything is hidden or forced to be implemented
+```
+```java
+abstract class Vehicle {
+    abstract void start(); // no body — abstract
+
+    void fuelType() {      // has body — concrete
+        System.out.println("Petrol or Diesel");
+    }
+}
+
+This is partial abstraction, because:
+
+One method (start()) is abstract — child must override it
+
+One method (fuelType()) is already implemented - So the child class only needs to implement part of the logic.
+```
+
+## How Interface achieve full abstraction?
+
+```java 
+
+Interface Vehicle {
+    void start();      // abstract
+    void fuelType();   // abstract
+
+}
+```
+
+```
+This is full abstraction because: There is no implementation at all (before Java 8). 
+
+An interface provides full abstraction (before Java 8) because it only contains method declarations and no implementation.The implementing class must define everything
+
+After Java 8  default and static methods are introduced - Still Interface is considered to provide full abstraction -
+
+The reason is — interface is primarily meant to define only abstract behavior without implementation.
+
+The default and static methods are optional utility methods that do not break the purpose of abstraction.
+
+(1) Unlike abstract classes, interfaces:
+
+(2) Cannot have instance variables
+
+(3) Cannot have constructors
+
+(4) And cannot be instantiated directly.
+
+So while technically it has some implementation now, it still enforces no object creation and no concrete state, which qualifies it as full abstraction in the design sense.
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
