@@ -156,10 +156,76 @@ System.out.println(a == b); //  true → because 5 == 5
 ## What is a constructor? Can it be inherited?
 
 ```markdown
+
 > A constructor is a special method with same name as class name!
 
 > Constructors initialize instance variables when an object is created.
 
 > It cannot be inherited, but the subclass can call the superclass constructor using super().
+
+```
+
+## How is memory managed for static vs instance variables?
+
+```markdown
+static variables are stored in the Method Area (or Class Area).
+
+They are loaded once when the class is loaded into memory and are shared across all objects.
+
+instance variables are stored in the heap, and every object gets its own copy.
+
+```
+## Can an interface have a constructor?
+
+```markdown
+No, interfaces cannot have constructors.
+
+Because objects can't be created from interfaces directly.
+
+Interfaces are meant to be implemented by classes, and only those classes can define constructors.
+
+```
+## What happens if we don't call super() explicitly in a constructor?
+``` markdown
+
+If the parent class has only a parameterized constructor and we don’t explicitly call super(args) in the child constructor, Java throws a compile-time error:
+
+Error - constructor Parent in class Parent cannot be applied to given types.
+
+ But if the parent has a no-arg constructor - Java automatically inserts a call to super() in the first line of the child constructor.
+
+ ##  If class B extends class A, and both have a method show(), which one is called when wewrite A obj = new B()?
+
+```java
+ class A {
+    void show() {
+        System.out.println("Show from A");
+    }
+}
+
+class B extends A {
+    void show() {
+        System.out.println("Show from B");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        A obj = new B(); // Parent reference, Child object
+        obj.show();      // Output: Show from B
+    }
+}
+```
+```
+The reference type is the parent, but the object type is the child.
+
+At compile time: Java checks if the reference type (A) has the method show() -  Yes, it exists → So no compile-time error.
+
+At runtime: Java looks at the actual object (new B()) >> Since B overrides the show() method, Java calls the child class's version.
+
+Even though obj is of type A, the show() method from class B is called — because the actual object is of type B.
+
+✔️ This is runtime polymorphism (also called dynamic method dispatch).
+
 
 ```
