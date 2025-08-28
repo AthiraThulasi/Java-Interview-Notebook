@@ -233,13 +233,9 @@ Even though obj is of type A, the show() method from class B is called — becau
 ```
 ##  What is Encapsulation?
 ```
-Encapsulation is the process of binding variables and methods together into a single unit (i.e., a class).
+Encapsulation protects the instance variables from invalid value assignments, which is achieved through public getter and setter methods by writing the validation logic.
 
-Encapsulation is achieved by making instance variables private.
-
-Providing public getters and setters to access and modify them.
-
-Prevents illegal access or modification of data
+Prevents illegal access or modification of data.
 ```
 ```java
 
