@@ -330,14 +330,175 @@ So while technically it has some implementation now, it still enforces no object
 
 ```
 
+## Encapsulation Coding Challenge
+
+### Challenge 1 – Bank Account Security
+```
+Problem: Create a class BankAccount with:
+
+A private variable balance.
+
+A setter deposit(double amount) → only accept if amount > 0.
+
+A setter withdraw(double amount) → only allow if amount <= balance.
+
+A getter getBalance() → to check balance.
+
+Main Method Goal: Deposit 500, withdraw 200, withdraw 400 → observe validations.
+```
+```
+Fact Check: Usually we create getters and setters from our instance variables!
+
+But here in your BankAccount case, depositAmount and withdrawAmount are temporary inputs, not state that belongs to the object.
+
+The real state of the account is just the balance.
+
+deposit(500) → means “add 500 to balance.”
+
+withdraw(200) → means “subtract 200 from balance.”
+
+Since depositAmount and withdrawAmount don’t need to be remembered, WE don’t create them as instance variables.   We just use them as method parameters.
+
+so, We only need one variable: balance, because that’s the actual state of the account.
+
+Encapsulation principle → only keep variables that represent the state of the object.
+
+In short: Balance is state, deposit/withdraw are actions (method parameters), so we don’t store them as separate variables.
+
+```
+```java
+package Encapsulation;
+
+public class BankAccount {
+
+    private double balance;
+    
+        // Only one private variable is enough
+    
+
+        // Deposit method
+        public void deposit(double amount) {
+            if (amount > 0) {
+                balance += amount; // increase balance
+                System.out.println("Deposited: " + amount);
+            } else {
+                System.out.println("Invalid deposit amount!");
+            }
+        }
+
+        // Withdraw method
+        public void withdraw(double amount) {
+            if (amount > 0 && amount <= balance) {
+                balance -= amount; // decrease balance
+                System.out.println("Withdrawn: " + amount);
+            } else {
+                System.out.println("Insufficient balance!");
+            }
+        }
+
+        // Getter for balance
+        public double getBalance() {
+            return balance;
+        }
+    }
+ ```
+
+### Runner class for deposit and  withdrawal!
+
+``` java
+package Encapsulation;
+
+public class BankAccountRunner {
+    public static void main(String[] args){
+                BankAccount account = new BankAccount(); // create object
+
+                account.deposit(500);   // Deposit 500
+                account.withdraw(200);  // Withdraw 200
+                account.withdraw(400);  // Withdraw 400 -> should fail
+
+                System.out.println("Final Balance: " + account.getBalance());
+            }
+}
+
+```
+
+## Challenge 2 – Read-Only Student Record
+
+```
+Problem:Create a class Student with: Private variables: name, rollNo.
+
+Constructor to initialize them.
+
+Only getters (no setters).
+
+Main Method Goal: Create student object and print details.
+
+Try modifying → should not be allowed.
+```
+```java
+package Encapsulation;
+
+public class Student {
+
+    private int rollnumber;
+    private String name;
+
+    public Student(int rollnumber, String name) {
+        this.rollnumber = rollnumber;
+        this.name = name;
+    }
+
+    public int getRollnumber() {
+        return rollnumber;
+    }
+
+    public String getName() {
+        return name;
+    }
+}
+```
+### Student Runner
+```java
+package Encapsulation;
+
+public class StudentRunner {
+    public static void main (String[] args){
+        Student s1  = new Student(45,"Athira");
 
 
+        // Print details
+        System.out.println("Roll No: " + s1.getRollnumber());
+        System.out.println("Name: " + s1.getName());
 
+        //  Try modifying 
+         s1.rollnumber = 100;    
+        //java error: rollnumber has private access in Encapsulation.Student
+        // s1.name = "New Name";   // ERROR → private variable
 
+        //  No setter available
+        // s1.setName("New Name"); // ERROR → no method defined
 
+        // ✅ Values remain unchanged
+        System.out.println("After trying modification:");
+        System.out.println("Roll No: " + s1.getRollnumber());
+        System.out.println("Name: " + s1.getName());
+    }
 
+}
 
+```
+### Take Away
+```
+Setter = lets you modify/change the variable.
 
+Getter = only allows you to read/access the variable.
 
+In your example, you only gave getters and no setters.
+So:
+
+You can read the student’s details (via getName(), getRollnumber() ✅).
+
+You cannot modify them (because no setName() or setRollnumber() 🚫).
+```
 
 
