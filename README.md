@@ -1,5 +1,68 @@
 # Java Concepts Check !
 
+## Let’s say Interface A and Interface B both have a default method with the same signature. You create a class that implements both. What will the compiler do, and how can you fix it?
+
+## OR
+
+## If two interfaces have the same default method and a class implements both, what happens? How can this conflict be resolved?
+
+```
+If two interfaces (A and B) have the same default method and a class implements both, the compiler will throw an error because of ambiguity.
+
+To fix it, the class must override the method - 
+
+Inside the override, we can choose to call a specific interface’s default implementation using InterfaceName.super.method() OR write our own logic.
+
+```
+
+```java
+
+interface A {
+    default void show() {
+        System.out.println("A's show()");
+    }
+}
+
+interface B {
+    default void show() {
+        System.out.println("B's show()");
+    }
+}
+
+class Test implements A, B {
+    @Override
+    public void show() { // one override method handles both interface defaults.
+
+        // explicitly call A's version
+        A.super.show();
+
+        // explicitly call B's version
+        B.super.show();
+
+        // custom logic
+        System.out.println("Test class's own show()");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Test t = new Test();
+        t.show();
+    }
+}
+```
+
+## Execution flow
+```
+
+A.super.show(); → prints A's show()
+
+B.super.show(); → prints B's show()
+
+System.out.println("Test class's own show()"); → prints Test class's own show()
+
+```
+
 ## What is method overloading in Java?
 ```markdown
 > Method overloading means creating MULTIPLE METHODS with SAME NAME but DIFFERENT PARAMETERS in the SAME CLASS.
@@ -346,26 +409,7 @@ A getter getBalance() → to check balance.
 
 Main Method Goal: Deposit 500, withdraw 200, withdraw 400 → observe validations.
 ```
-```
-Fact Check: Usually we create getters and setters from our instance variables!
 
-But here in your BankAccount case, depositAmount and withdrawAmount are temporary inputs, not state that belongs to the object.
-
-The real state of the account is just the balance.
-
-deposit(500) → means “add 500 to balance.”
-
-withdraw(200) → means “subtract 200 from balance.”
-
-Since depositAmount and withdrawAmount don’t need to be remembered, WE don’t create them as instance variables.   We just use them as method parameters.
-
-so, We only need one variable: balance, because that’s the actual state of the account.
-
-Encapsulation principle → only keep variables that represent the state of the object.
-
-In short: Balance is state, deposit/withdraw are actions (method parameters), so we don’t store them as separate variables.
-
-```
 ```java
 package Encapsulation;
 
@@ -419,6 +463,28 @@ public class BankAccountRunner {
                 System.out.println("Final Balance: " + account.getBalance());
             }
 }
+
+```
+
+### TakeAway: 
+```
+Usually we create getters and setters from our instance variables!
+
+But here in your BankAccount case, depositAmount and withdrawAmount are temporary inputs, not state that belongs to the object.
+
+The real state of the account is just the balance.
+
+deposit(500) → means “add 500 to balance.”
+
+withdraw(200) → means “subtract 200 from balance.”
+
+Since depositAmount and withdrawAmount don’t need to be remembered, WE don’t create them as instance variables.   We just use them as method parameters.
+
+so, We only need one variable: balance, because that’s the actual state of the account.
+
+Encapsulation principle → only keep variables that represent the state of the object.
+
+In short: Balance is state, deposit/withdraw are actions (method parameters), so we don’t store them as separate variables.
 
 ```
 
@@ -493,12 +559,11 @@ Setter = lets you modify/change the variable.
 
 Getter = only allows you to read/access the variable.
 
-In your example, you only gave getters and no setters.
-So:
+In our example, we only gave getters and no setters.So:
 
-You can read the student’s details (via getName(), getRollnumber() ✅).
+    We can read the student’s details (via getName(), getRollnumber() 
 
-You cannot modify them (because no setName() or setRollnumber() 🚫).
+    We cannot modify them (because no setName() or setRollnumber() 
 ```
 
 
