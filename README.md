@@ -1,9 +1,5 @@
 # Java Concepts Check !
 
-## Let’s say Interface A and Interface B both have a default method with the same signature. You create a class that implements both. What will the compiler do, and how can you fix it?
-
-## OR
-
 ## If two interfaces have the same default method and a class implements both, what happens? How can this conflict be resolved?
 
 ```
