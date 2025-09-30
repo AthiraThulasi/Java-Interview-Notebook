@@ -5,9 +5,15 @@
 ```
 If two interfaces (A and B) have the same default method and a class implements both, the compiler will throw an error because of ambiguity.
 
-To fix it, the class must override the method - 
+To fix it, the class must override the method !
 
-Inside the override, we can choose to call a specific interface’s default implementation using InterfaceName.super.method() OR write our own logic.
+Inside the override -
+
+(1) we can choose to call a specific interface’s default implementation using InterfaceName.super.method() 
+
+OR 
+
+(2) write our own logic.
 
 ```
 
@@ -563,3 +569,61 @@ In our example, we only gave getters and no setters.So:
 ```
 
 
+## Which statement is true and Why?
+
+```java
+
+Integer x = 1000; 
+Integer y = 1000;
+System.out.print(x==y);
+
+Integer a = 100;
+Integer b = 100;
+System.out.print(a==b);
+```
+
+## Explanation
+```
+Integer x = 1000; 
+Integer y = 1000;
+
+Interger is a wrapper class (Wrapper class is an object representation of primitive type)
+
+Java caches Integer objects only in the range -128 to 127.
+
+Since 1000 is outside that range, new objects are created.
+
+When we write Integer x = 1000; → autoboxing happens.
+
+Java calls Integer.valueOf(1000).
+
+Integer.valueOf() checks the Integer cache (not the general heap) 
+
+- Cache range = -128 to 127.
+
+If the number is inside that range → it returns the same cached object.
+
+If outside → it creates a new Integer object on the heap.
+
+x == y → false
+```
+
+```
+Integer a = 100; 
+Integer b = 100;
+
+System.out.print(a == b);
+
+Value 100 is inside the cache range (-128 to 127).
+
+So, a and b point to the same cached object.
+
+a and b themselves (the references) are stored on the stack (as local variables).
+
+The actual Integer object (with value 100) is stored in the heap (cached region).
+
+Both a and b reference the same object.
+
+a == b → true
+
+```
